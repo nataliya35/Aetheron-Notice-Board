@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheron Academy - Bulletin Board</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for Elite Prep Vibe and Handwritten Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Reenie+Beanie&family=Caveat:wght@400;700&family=Special+Elite&family=Shadows+Into+Light&family=Architects+Daughter&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0d11;
+            color: #f1f5f9;
+        }
+        
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Handwritten scripts with high fallback readability */
+        .handwriting-casual {
+            font-family: 'Caveat', cursive;
+            font-size: 1.25rem;
+            line-height: 1.2;
+        }
+        
+        .handwriting-scribble {
+            font-family: 'Reenie Beanie', cursive;
+            font-size: 1.6rem;
+            line-height: 1.1;
+        }
+
+        .handwriting-clean {
+            font-family: 'Shadows Into Light', cursive;
+            font-size: 1.1rem;
+            line-height: 1.25;
+        }
+
+        .handwriting-architect {
+            font-family: 'Architects Daughter', cursive;
+            font-size: 1.0rem;
+            line-height: 1.3;
+        }
+
+        .typewriter-font {
+            font-family: 'Special Elite', monospace;
+            font-size: 0.9rem;
+            line-height: 1.35;
+        }
+
+        /* 3D Pushpin with physical realism */
+        .pushpin-container {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 40;
+            pointer-events: none;
+        }
+        .pushpin {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            box-shadow: inset -3px -3px 5px rgba(0,0,0,0.4), 2px 4px 6px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .pushpin::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 50%;
+            top: 2px;
+            left: 3px;
+        }
+        .pushpin-shadow {
+            position: absolute;
+            width: 6px;
+            height: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            transform: rotate(25deg);
+            top: 6px;
+            left: 55%;
+            filter: blur(1px);
+        }
+
+        /* Tape styled notes */
+        .tape-effect {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 70px;
+            height: 18px;
+            background-color: rgba(245, 240, 205, 0.4);
+            backdrop-filter: blur(1px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 2px dashed rgba(0,0,0,0.1);
+            border-right: 2px dashed rgba(0,0,0,0.1);
+            z-index: 30;
+        }
+
+        /* PHYSICAL HANDWRITTEN PAPER THEMES with secured padding for clip-paths */
+        
+        /* 1. Yellow Note */
+        .bg-yellow-note {
+            background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+            color: #713f12;
+            border-bottom-right-radius: 30px 10px;
+            box-shadow: 3px 6px 12px rgba(0,0,0,0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, z-index 0.3s ease;
+        }
+        .bg-yellow-note::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 20px;
+            height: 8px;
+            background: linear-gradient(135deg, transparent 50%, rgba(0,0,0,0.1) 100%);
+            border-bottom-right-radius: 8px;
+        }
+
+        /* 2. Pink Note - Removed clip-path (heart shape) to prevent text clipping. Now a classic square sticky. */
+        .bg-pink-note {
+            background: linear-gradient(135deg, #fecdd3 0%, #fda4af 100%);
+            color: #881337;
+            /* Removed clip-path to ensure text is fully visible on the board */
+            box-shadow: 3px 6px 12px rgba(0,0,0,0.25);
+            padding: 1.5rem !important; /* Standardized padding */
+            transition: transform 0.3s ease, box-shadow 0.3s ease, z-index 0.3s ease;
+            position: relative;
+        }
+        
+        /* 3. Ripped Note - Safeguarded padding */
+        .bg-ripped-note {
+            background-color: #f8fafc;
+            color: #0f172a;
+            clip-path: polygon(1% 2%, 14% 4%, 28% 1%, 46% 3%, 62% 1%, 77% 4%, 91% 2%, 99% 1%, 97% 19%, 99% 38%, 96% 56%, 99% 75%, 97% 91%, 99% 99%, 85% 97%, 72% 98%, 54% 96%, 37% 98%, 21% 97%, 1% 99%, 3% 81%, 1% 61%, 4% 42%, 1% 22%);
+            box-shadow: 3px 6px 12px rgba(0,0,0,0.25);
+            padding: 1.5rem !important;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, z-index 0.3s ease;
+        }
+
+        /* 4. Flyer Note */
+        .bg-flyer-note {
+            background-color: #ef4444;
+            color: #fef2f2;
+            border: 3px double #7f1d1d;
+            box-shadow: 4px 8px 16px rgba(0,0,0,0.3);
+            border-radius: 4px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, z-index 0.3s ease;
+        }
+
+        /* 5. Green Ruled Note */
+        .bg-green-note {
+            background: repeating-linear-gradient(#dcfce7, #dcfce7 21px, #bbf7d0 22px, #bbf7d0 22px);
+            color: #14532d;
+            border-left: 5px solid #22c55e;
+            box-shadow: 3px 6px 12px rgba(0,0,0,0.25);
+            border-radius: 2px;
+            line-height: 22px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, z-index 0.3s ease;
+        }
+
+        /* 6. Blue Note */
+        .bg-blue-note {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            color: #0c4a6e;
+            box-shadow: 3px 6px 12px rgba(0,0,0,0.25);
+            border-radius: 10px 2px 10px 2px;
+            border-bottom: 3px solid #0284c7;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, z-index 0.3s ease;
+        }
+
+        /* Static chaotic layout styling on hover */
+        .messy-note-card {
+            cursor: pointer;
+            user-select: none;
+            will-change: transform, z-index;
+        }
+        .messy-note-card:hover {
+            transform: scale(1.08) rotate(0deg) !important;
+            box-shadow: 8px 16px 24px rgba(0,0,0,0.45) !important;
+            z-index: 998 !important;
+        }
+
+        /* Customized scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0d11;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272a34;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #414554;
+        }
+
+        /* Interactive Board Canvas */
+        #notes-board {
+            position: relative;
+            background-color: rgba(15, 17, 23, 0.45);
+            border: 2px solid #27272a;
+            border-radius: 16px;
+            overflow: hidden;
+            width: 100%;
+            height: 950px;
+        }
+
+        /* Board felt dot texture underlay */
+        .board-felt-grid {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(#2d3748 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.55;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glow-overlay {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.03), transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden min-h-screen flex flex-col justify-between">
+
+    <!-- Header banner mimicking high-society prep school portals -->
+    <header class="border-b border-zinc-800 bg-slate-950/85 backdrop-blur-md sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-full border border-amber-500 flex items-center justify-center bg-zinc-900 text-amber-500 font-bold font-serif shadow-lg">
+                    Æ
+                </div>
+                <div>
+                    <h1 class="serif-title text-xl font-bold tracking-wider text-amber-100 flex items-center gap-2">
+                        AETHERON ACADEMY <span class="text-xs bg-amber-950/50 border border-amber-500/30 text-amber-500 px-2 py-0.5 rounded uppercase tracking-widest font-normal">Student Portal</span>
+                    </h1>
+                    <p class="text-[10px] md:text-xs text-zinc-400">Class, Wealth, Knowledge. Est. 1876 | Excellence, Honor, Integrity</p>
+                </div>
+            </div>
+            
+            <!-- Dual-view toggles -->
+            <div class="flex bg-zinc-900 p-1 rounded-xl border border-zinc-800 shadow-inner">
+                <button onclick="switchBoard('official')" id="btn-official" class="px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-300 bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-sm">
+                    🏛️ The Portal <span class="text-[10px] block font-normal text-zinc-400">(官方通告栏)</span>
+                </button>
+                <button onclick="switchBoard('anonymous')" id="btn-anonymous" class="px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-300 text-zinc-400 hover:text-white">
+                    💀 The Underground <span class="text-[10px] block font-normal text-zinc-500">(匿名留言板)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-6">
+
+        <!-- 1. OFFICIAL BULLETIN BOARD VIEW -->
+        <section id="official-board" class="transition-all duration-500 ease-in-out">
+            <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-amber-500/20 pb-4">
+                <div>
+                    <h2 class="serif-title text-2xl font-semibold text-amber-200">Official Notices & Academic Administration</h2>
+                    <p class="text-xs md:text-sm text-zinc-400">Maintained by the Student Council and Executive Offices. (由学生会与校务处维护。)</p>
+                </div>
+                <div class="text-xs text-right text-zinc-500">
+                    <span class="inline-block px-2.5 py-1 bg-zinc-900 border border-zinc-800 rounded-lg">Verification: Authenticated (官方认证信息)</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Column: Big Events and Official Warnings (8 cols) -->
+                <div class="lg:col-span-8 space-y-6">
+                    
+                    <!-- Notice 1: Macbeth Audition (Academics/Arts) -->
+                    <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-6 shadow-xl relative overflow-hidden group hover:border-purple-500/30 transition-all duration-300">
+                        <div class="absolute right-0 top-0 h-24 w-24 bg-gradient-to-bl from-purple-500/10 to-transparent pointer-events-none"></div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 bg-purple-950/60 border border-purple-800/40 text-purple-400 text-[10px] rounded uppercase font-semibold tracking-wider">Arts & Drama (艺术戏剧类)</span>
+                            <span class="text-[10px] text-zinc-500">Posted by: Celeste Dupont (新闻社社长：赛莉丝)</span>
+                        </div>
+                        <h3 class="serif-title text-xl font-bold text-amber-100 group-hover:text-purple-400 transition-colors mb-2">
+                            Auditions for Fall Play: "MACBETH" <span class="text-sm font-normal block md:inline text-zinc-400">(秋季戏剧《麦克白》主演海选通知)</span>
+                        </h3>
+                        <p class="text-xs md:text-sm text-zinc-300 mb-4 leading-relaxed">
+                            The Aetheron Dramatic Society announces auditions for our upcoming production of Shakespeare's <i>Macbeth</i>. While supporting roles have been selected, <b>the lead role of Macbeth and Lady Macbeth remain open</b> for casting. We are seeking actors capable of carrying immense psychological weight. Worksheets and sides are available in the Ochs Art Center office.
+                            <span class="block text-xs text-zinc-500 mt-2 italic">(艾瑟隆戏剧社宣布即将上演的莎翁剧《麦克白》的主演海选计划。虽然配角和龙套名单已经敲定，但麦克白与麦克白夫人的主演一栏依然虚位以待，引发全校瞩目。试镜剧本可于奥赫斯艺术中心办公室领取。)</span>
+                        </p>
+                        <div class="border-t border-zinc-800/60 pt-3 flex flex-wrap justify-between items-center gap-2">
+                            <div class="text-xs text-zinc-400">
+                                📅 <b>Date:</b> August 26 - August 31 | 📍 <b>Venue:</b> Ochs Theater Main Stage
+                            </div>
+                            <button onclick="openMacbethModal()" class="px-3 py-1 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded transition-all duration-300 shadow-md">
+                                Register Slot (预约海选)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Notice 2: Disciplinary Action & Security Warning (Honor) -->
+                    <div class="bg-zinc-900/80 border border-red-900/20 rounded-xl p-6 shadow-xl relative overflow-hidden hover:border-red-500/30 transition-all duration-300">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 bg-red-950/60 border border-red-800/40 text-red-400 text-[10px] rounded uppercase font-semibold tracking-wider">Honor Code & Discipline (荣誉与惩戒条例)</span>
+                            <span class="text-[10px] text-zinc-500">Posted by: Dean's Office (教务处)</span>
+                        </div>
+                        <h3 class="serif-title text-xl font-bold text-red-200 mb-2">
+                            Official Warning Regarding Non-Permitted Premises <span class="text-sm font-normal block md:inline text-zinc-400">(关于违规使用校园隐秘及废弃场所的严肃警告)</span>
+                        </h3>
+                        <p class="text-xs md:text-sm text-zinc-300 mb-4 leading-relaxed">
+                            It has come to the administration's attention that certain restricted areas, specifically the abandoned locker rooms in the <b>Montimacy Sports Center</b> and the utility ducts within the central campus hall, are being utilized for unauthorized exchanges. Any student caught in these "echo junctions" or transferring money/services anonymously will face immediate suspension and referral to the <b>Honors Committee</b>. 
+                            <span class="block text-xs text-zinc-500 mt-2 italic">(教务处严正警告全体学生：严禁私自闯入校内禁区。尤其是蒙蒂默西体育中心废弃的更衣室以及教学楼走廊的“管道检修夹层”（回声口）。任何在这些地点进行匿名交易或传递非法资金的学生，将面临即刻停学，并提交荣誉委员会。)</span>
+                        </p>
+                        <div class="bg-red-950/20 border border-red-900/30 p-3 rounded-lg text-xs text-red-400">
+                            <b>⚠️ Curfew Reminder:</b> Dorm doors locked at 10:30 PM. RA checks are active. (宵禁提醒：宿舍门将在晚10:30关闭，高年级楼长将进行严格宿舍查寝。)
+                        </div>
+                    </div>
+
+                    <!-- Notice 3: Student Council Homecoming Notice -->
+                    <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-6 shadow-xl relative hover:border-amber-500/20 transition-all duration-300">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 bg-amber-950/50 border border-amber-800/40 text-amber-400 text-[10px] rounded uppercase font-semibold tracking-wider">Student Council Notice (学生会官方日程)</span>
+                            <span class="text-[10px] text-zinc-500">Posted by: Laurent O. Wynthorpe (会长：洛朗)</span>
+                        </div>
+                        <h3 class="serif-title text-xl font-bold text-amber-100 mb-2">
+                            Homecoming Week Details & Pep Rally <span class="text-sm font-normal block md:inline text-zinc-400">(返校节周预热与灰熊队达阵集会)</span>
+                        </h3>
+                        <p class="text-xs md:text-sm text-zinc-300 mb-4 leading-relaxed">
+                            Aetheron's historic Homecoming is approaching rapidly. The <b>Grizzlies Football Team</b>, led by Captain Titus Montimacy, will face off against St. Jude's Academy on September 15th. Student Council is organising the annual parade floats and the Homecoming Court nominations. Let's make this semester historic. 
+                            <span class="block text-xs text-zinc-500 mt-2 italic">(一年一度的返校节即将拉开帷幕。由队长泰特斯领衔的“灰熊队”橄榄球校队将于9月中旬迎战圣朱德学院。学生会正在组织花车游行与返校节男女王提名的海选工作，期待大家的踊跃表现。)</span>
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-zinc-400 bg-slate-950 p-3 rounded-lg border border-zinc-800/80">
+                            <div>• <b>Nomination Deadline:</b> Sept 5 (提名截止日)</div>
+                            <div>• <b>Pep Rally Host:</b> Brittany Essen & Cheer Squad (啦啦队应援集会)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Menu and Intern/Scholarship Job Postings (4 cols) -->
+                <div class="lg:col-span-4 space-y-6">
+                    
+                    <!-- Today's Dining Menu Widget -->
+                    <div class="bg-gradient-to-b from-zinc-900 to-slate-950 border border-amber-500/20 rounded-xl p-5 shadow-xl relative">
+                        <div class="absolute right-4 top-4 text-amber-500 text-opacity-10 font-serif text-5xl select-none">Menu</div>
+                        <span class="px-2 py-0.5 bg-amber-950/60 border border-amber-800/40 text-amber-400 text-[10px] rounded uppercase font-semibold tracking-wider block w-max mb-3">Today's Refectory Menu (今日主食堂菜单)</span>
+                        <h3 class="serif-title text-lg font-bold text-amber-100 border-b border-zinc-800 pb-2 mb-4">Aetheron Dining Hall (新哥特主餐堂)</h3>
+                        
+                        <div class="space-y-4 text-xs">
+                            <div class="border-l-2 border-amber-500 pl-3">
+                                <h4 class="font-bold text-zinc-300 uppercase tracking-wider">Breakfast <span class="text-zinc-500">(早餐)</span></h4>
+                                <p class="text-zinc-400 mt-1">Truffle Scrambled Eggs with Sourdough & Fresh Figs <span class="block text-zinc-500">(松露滑蛋配发酵酸面包与新鲜无花果)</span></p>
+                            </div>
+                            
+                            <div class="border-l-2 border-amber-500 pl-3">
+                                <h4 class="font-bold text-zinc-300 uppercase tracking-wider text-amber-400">Lunch Specialty <span class="text-zinc-500 text-xs font-normal">(中餐推荐 - 限量)</span></h4>
+                                <p class="text-zinc-200 mt-1 font-medium">French-style Escargot with Garlic Black Rye Baguette <span class="block text-amber-500/80 text-xs font-normal">(法式焗蜗牛配浓蒜香黑麦法棍 - 限量特供)</span></p>
+                            </div>
+                            
+                            <div class="border-l-2 border-amber-500 pl-3">
+                                <h4 class="font-bold text-zinc-300 uppercase tracking-wider">Dinner <span class="text-zinc-500">(晚餐)</span></h4>
+                                <p class="text-zinc-400 mt-1">Rosemary-rubbed Roasted Lamb Loin or Saffron Wild Rice Quinoa <span class="block text-zinc-500">(迷迭香烤羊脊肉 或 素食藏红花野米藜麦饭)</span></p>
+                            </div>
+                            
+                            <div class="border-l-2 border-amber-500 pl-3">
+                                <h4 class="font-bold text-zinc-300 uppercase tracking-wider">Late-night Café Inkwell <span class="text-zinc-500">(墨迹深夜咖啡厅 - 特供)</span></h4>
+                                <p class="text-zinc-200 mt-1 font-medium">Mango Pomelo Sago Mousse Cake (Not overly sweet) <span class="block text-amber-500/80 text-[10px]">(杨枝甘露慕斯蛋糕 - 微甜，限量供应)</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scholarship Student Aid / Job Posting -->
+                    <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-5 shadow-xl">
+                        <span class="px-2 py-0.5 bg-emerald-950/60 border border-emerald-800/40 text-emerald-400 text-[10px] rounded uppercase font-semibold tracking-wider block w-max mb-3">Campus Jobs & Stipends (校内勤工俭学)</span>
+                        <h3 class="serif-title text-lg font-bold text-zinc-100 mb-1">Library Cataloging Assistant <span class="text-xs block text-zinc-400 font-sans mt-0.5">(瓦斯特兰德藏书楼整理助理)</span></h3>
+                        <p class="text-xs text-zinc-400 mb-4 leading-relaxed">
+                            The <b>Vastrand Library</b> requires two student assistants for sorting Nordic historical microfilms and rare mid-century scripts. Ideal opportunity for those maintaining study-hours.
+                            <span class="block text-zinc-500 mt-1 italic">(瓦斯特兰德藏书楼正在招募两名学生整理助理，协助分类北欧历史微缩胶卷与中古手稿。非常适合奖学金生。)</span>
+                        </p>
+                        
+                        <div class="bg-slate-950 p-3 rounded-lg text-xs space-y-1 text-zinc-400 mb-4 border border-zinc-800/60">
+                            <div>🕒 <b>Hours:</b> 15 hours / week</div>
+                            <div>💰 <b>Stipend:</b> $20.00 / hour (高时薪补贴)</div>
+                            <div>🎯 <b>Priority:</b> Scholarship / Financial Aid students (奖学金/补助学生优先)</div>
+                        </div>
+                        <button onclick="openApplyJobModal()" class="w-full py-2 bg-zinc-800 hover:bg-zinc-750 text-white border border-zinc-700 hover:border-zinc-600 rounded-lg text-xs font-bold transition-all duration-300">
+                            Apply via Student Services (前往学生处申请)
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 2. ANONYMOUS STUDENT FORUM / MESSAGE BOARD VIEW -->
+        <section id="anonymous-board" class="hidden transition-all duration-500 ease-in-out">
+            <div class="mb-4 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+                <div>
+                    <h2 class="serif-title text-2xl font-semibold text-rose-400">The Underground Board (Aetheron Forum)</h2>
+                    <p class="text-xs md:text-sm text-zinc-400">Aetheron's rawest digital corkboard. Scattered dynamically and overlapping. Click any note to zoom in, read full text, and reply. (真实的地下留言板，层叠堆盖。点击任意便签放大查看中文翻译、细节并匿名回复。)</p>
+                </div>
+                <!-- Interactive Action button -->
+                <button onclick="openNoteModal()" class="px-4 py-2.5 bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-700 hover:to-amber-600 text-zinc-950 text-xs font-bold rounded-xl shadow-lg flex items-center gap-1.5 transition-all duration-300">
+                    <i class="fa-solid fa-pen-clip"></i> Post Anonymously (贴一张匿名便签)
+                </button>
+            </div>
+
+            <!-- Sticky Note Filter controls -->
+            <div class="flex flex-wrap gap-2 mb-4 text-xs text-zinc-400 items-center">
+                <span>Filter (筛选):</span>
+                <button onclick="filterNotes('all')" id="filter-all" class="px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full hover:border-zinc-600 font-semibold text-rose-400 transition-all">All</button>
+                <button onclick="filterNotes('pink')" id="filter-pink" class="px-3 py-1 bg-rose-950/40 border border-rose-800/30 rounded-full hover:border-rose-600 transition-all">💖 Confession</button>
+                <button onclick="filterNotes('yellow')" id="filter-yellow" class="px-3 py-1 bg-yellow-950/40 border border-yellow-800/30 rounded-full hover:border-yellow-600 transition-all">🥱 Curled Yellow</button>
+                <button onclick="filterNotes('ripped')" id="filter-ripped" class="px-3 py-1 bg-slate-800/40 border border-slate-700/30 rounded-full hover:border-slate-500 transition-all">🤫 Ripped</button>
+                <button onclick="filterNotes('flyer')" id="filter-flyer" class="px-3 py-1 bg-red-950/40 border border-red-800/30 rounded-full hover:border-red-600 transition-all">🔥 Flyers</button>
+                <button onclick="filterNotes('green')" id="filter-green" class="px-3 py-1 bg-emerald-950/40 border border-emerald-800/30 rounded-full hover:border-emerald-600 transition-all">📝 Ruled Green</button>
+                <button onclick="filterNotes('blue')" id="filter-blue" class="px-3 py-1 bg-sky-950/40 border border-sky-800/30 rounded-full hover:border-sky-600 transition-all">💬 Blue Marker</button>
+            </div>
+
+            <!-- Board canvas with overlapping static notes -->
+            <div id="notes-board" class="shadow-2xl">
+                <div class="board-felt-grid"></div>
+                <div class="glow-overlay"></div>
+                
+                <!-- Notes will be injected dynamically by JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ANONYMOUS MEMO CREATION MODAL WITH GEMINI AUTO-TRANSLATION (z-[9999] for perfect overlay) -->
+    <div id="note-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center hidden z-[9999] p-4">
+        <div class="bg-zinc-900 border border-amber-500/20 rounded-2xl p-6 max-w-lg w-full shadow-2xl relative">
+            <button onclick="closeNoteModal()" class="absolute right-4 top-4 text-zinc-500 hover:text-white transition-colors text-lg">✕</button>
+            <h3 class="serif-title text-xl font-bold text-amber-100 mb-1">Write an Anonymous Whisper (撰写地下匿名便签)</h3>
+            <p class="text-xs text-zinc-400 mb-4">Post onto the board anonymously. It will vanish into thin air by 10 PM. (在地下留言板匿名吐露心声。)</p>
+            
+            <div class="space-y-4">
+                <!-- Style Selectors -->
+                <div>
+                    <label class="text-xs text-amber-200/80 uppercase font-semibold block mb-2">Paper Style & Handwriting (选择纸张款式与笔迹):</label>
+                    <div class="grid grid-cols-3 gap-2" id="vibe-selectors">
+                        <button onclick="selectVibe('pink')" id="selector-pink" class="p-2 text-xs rounded-lg border border-rose-500 bg-rose-200 text-rose-950 font-semibold ring-2 ring-amber-500 transition-all">💖 Confession</button>
+                        <button onclick="selectVibe('yellow')" id="selector-yellow" class="p-2 text-xs rounded-lg border border-yellow-500 bg-yellow-200 text-yellow-950 font-semibold transition-all">🥱 Curled Yellow</button>
+                        <button onclick="selectVibe('ripped')" id="selector-ripped" class="p-2 text-xs rounded-lg border-dashed border-zinc-400 bg-slate-100 text-slate-950 font-semibold transition-all">🤫 Ripped</button>
+                        <button onclick="selectVibe('flyer')" id="selector-flyer" class="p-2 text-xs rounded-lg border-double border-red-700 bg-red-300 text-red-950 font-semibold transition-all">🔥 Flyers</button>
+                        <button onclick="selectVibe('green')" id="selector-green" class="p-2 text-xs rounded-lg border border-emerald-500 bg-emerald-200 text-emerald-950 font-semibold transition-all">📝 Ruled Green</button>
+                        <button onclick="selectVibe('blue')" id="selector-blue" class="p-2 text-xs rounded-lg border border-sky-500 bg-sky-200 text-sky-950 font-semibold transition-all">💬 Blue Marker</button>
+                    </div>
+                </div>
+
+                <!-- Chinese Translation Input -->
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="text-xs text-amber-200/80 uppercase font-semibold">Chinese Translation / Origin (中文对照/原文):</label>
+                        <button onclick="triggerMockAutoTranslate()" id="btn-translate" class="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 rounded text-[10px] font-semibold flex items-center gap-1 transition-all">
+                            <span id="translate-spinner" class="hidden animate-spin h-2.5 w-2.5 border-2 border-amber-300 border-t-transparent rounded-full"></span>
+                            <i id="translate-icon" class="fa-solid fa-wand-magic-sparkles"></i> Auto-Translate (智能AI翻译)
+                        </button>
+                    </div>
+                    <textarea id="modal-text-zh" rows="2" class="w-full bg-slate-950 border border-zinc-800 rounded-lg p-2 text-sm text-zinc-300 focus:outline-none focus:border-amber-500 placeholder-zinc-600" placeholder="例如：学校食堂二楼的拿铁咖啡越来越难喝了..." onblur="suggestTranslate()"></textarea>
+                </div>
+
+                <!-- Textarea input (English) -->
+                <div>
+                    <label class="text-xs text-amber-200/80 uppercase font-semibold block mb-1">Your Whisper in English (英文留言 - 可自动生成):</label>
+                    <textarea id="modal-text-en" rows="3" class="w-full bg-slate-950 border border-zinc-800 rounded-lg p-2 text-sm text-zinc-200 focus:outline-none focus:border-amber-500 placeholder-zinc-600" placeholder="e.g. The latte on the second floor of the cafeteria is getting worse..."></textarea>
+                </div>
+                    <textarea id="modal-text-zh" rows="2" class="w-full bg-slate-950 border border-zinc-800 rounded-lg p-2 text-sm text-zinc-300 focus:outline-none focus:border-amber-500 placeholder-zinc-600" placeholder="例如：希娅（Sia）竟然直接用整瓶矿泉水泼了啦啦队长布列塔妮！这届转学生真的太狂了吧！" onblur="suggestTranslate()"></textarea>
+                </div>
+
+                <!-- Textarea input (English) -->
+                <div>
+                    <label class="text-xs text-amber-200/80 uppercase font-semibold block mb-1">Your Whisper in English (英文留言 - 可自动生成):</label>
+                    <textarea id="modal-text-en" rows="3" class="w-full bg-slate-950 border border-zinc-800 rounded-lg p-2 text-sm text-zinc-200 focus:outline-none focus:border-amber-500 placeholder-zinc-600" placeholder="e.g. Can't believe the transfer girl Sia literally drenched Brittany with a water bottle..."></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="closeNoteModal()" class="px-4 py-2 bg-zinc-800 hover:bg-zinc-750 text-white rounded-lg text-xs font-bold transition-all">Cancel (取消)</button>
+                    <button onclick="submitNote()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-zinc-950 rounded-lg text-xs font-bold transition-all">Post onto Board (挂上公告栏)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STICKY NOTE EXPANDED DETAIL MODAL (z-[9999] for perfect overlay) -->
+    <div id="expanded-modal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md flex items-center justify-center hidden z-[9999] p-4">
+        <div class="max-w-2xl w-full shadow-2xl relative flex flex-col md:flex-row gap-6 bg-zinc-900 border border-zinc-800 p-6 rounded-2xl">
+            <button onclick="closeExpandedModal()" class="absolute right-4 top-4 text-zinc-400 hover:text-white transition-colors text-xl z-10">✕</button>
+            
+            <!-- Left Side: Rendered Note Representation -->
+            <div class="w-full md:w-1/2 flex items-center justify-center">
+                <!-- Outer envelope that keeps text fully padded and safe from custom shape clip-paths -->
+                <div id="expanded-card-render" class="p-8 w-full max-w-sm relative min-h-[300px] shadow-xl rounded-lg">
+                    <!-- Dynamic rendering in JS -->
+                </div>
+            </div>
+
+            <!-- Right Side: Action Panel / Comments -->
+            <div class="w-full md:w-1/2 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-4">
+                        <h4 class="serif-title text-lg font-bold text-rose-400">Discussion (地下低语研讨)</h4>
+                        <div class="flex gap-2">
+                            <button id="expanded-like-btn" class="text-xs text-rose-500 bg-rose-950/30 px-2.5 py-1 border border-rose-900/40 rounded-full flex items-center gap-1">
+                                <i class="fa-solid fa-heart"></i> <span id="expanded-likes-count">0</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 max-h-56 overflow-y-auto pr-1" id="expanded-replies">
+                        <!-- Dynamic Replies -->
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-zinc-800">
+                    <label class="text-[10px] text-zinc-500 uppercase font-semibold block mb-1">Add Anonymous Reply (添加匿名回复):</label>
+                    <div class="flex gap-2">
+                        <input id="new-reply-text" type="text" class="flex-grow bg-slate-950 border border-zinc-800 text-xs rounded-lg p-2 text-zinc-200 focus:outline-none focus:border-rose-500" placeholder="Type an anonymous reply...">
+                        <button id="new-reply-submit" class="bg-rose-600 hover:bg-rose-700 text-white text-xs px-3 rounded-lg font-bold">Reply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MACBETH AUDITION REGISTRATION MODAL (z-[9999] for perfect overlay) -->
+    <div id="macbeth-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center hidden z-[9999] p-4">
+        <div class="bg-zinc-900 border border-purple-500/30 rounded-2xl p-6 max-w-md w-full shadow-2xl relative">
+            <button onclick="closeMacbethModal()" class="absolute right-4 top-4 text-zinc-500 hover:text-white transition-colors text-lg">✕</button>
+            <h3 class="serif-title text-xl font-bold text-purple-300 mb-2">Audition Registration: Macbeth (《麦克白》试镜登记)</h3>
+            <p class="text-xs text-zinc-400 mb-4">Complete the fields below to schedule your private script reading slot in front of the Drama Board.</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-[11px] text-purple-400 uppercase font-semibold block mb-1">Desired Character (竞选角色):</label>
+                    <select id="macbeth-role" class="w-full bg-slate-950 border border-zinc-800 rounded-lg p-2.5 text-xs text-zinc-200 focus:outline-none focus:border-purple-500">
+                        <option value="Macbeth (麦克白 - 主角)">Macbeth (麦克白 - Lead)</option>
+                        <option value="Lady Macbeth (麦克白夫人 - 主角)">Lady Macbeth (Lady Macbeth - Lead)</option>
+                        <option value="Banquo (班柯 - 主要配角)">Banquo (Supporting)</option>
+                        <option value="Macduff (麦克德夫 - 主要配角)">Macduff (Supporting)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-[11px] text-purple-400 uppercase font-semibold block mb-1">Student Name (学生姓名):</label>
+                    <input id="macbeth-student" type="text" class="w-full bg-slate-950 border border-zinc-800 rounded-lg p-2.5 text-xs text-zinc-200 focus:outline-none focus:border-purple-500" placeholder="e.g. Sia Sijiao" value="Sia Sijiao">
+                </div>
+                <div>
+                    <label class="text-[11px] text-purple-400 uppercase font-semibold block mb-1">Dormitory & Year (宿舍及年级):</label>
+                    <input id="macbeth-dorm" type="text" class="w-full bg-slate-950 border border-zinc-800 rounded-lg p-2.5 text-xs text-zinc-200 focus:outline-none focus:border-purple-500" placeholder="e.g. Apollyn Hall, 11th Grade" value="Apollyn Hall, 11th Grade">
+                </div>
+                <div>
+                    <label class="text-[11px] text-purple-400 uppercase font-semibold block mb-1">Preferred Time-slot (首选时间段):</label>
+                    <select id="macbeth-time" class="w-full bg-slate-950 border border-zinc-800 rounded-lg p-2.5 text-xs text-zinc-200 focus:outline-none focus:border-purple-500">
+                        <option value="August 26 - 10:00 AM">August 26 - 10:00 AM</option>
+                        <option value="August 27 - 2:00 PM">August 27 - 2:00 PM</option>
+                        <option value="August 28 - 4:30 PM">August 28 - 4:30 PM</option>
+                        <option value="August 31 - 11:15 AM">August 31 - 11:15 AM</option>
+                    </select>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="closeMacbethModal()" class="px-4 py-2 bg-zinc-800 hover:bg-zinc-750 text-white rounded-lg text-xs font-bold">Cancel</button>
+                    <button onclick="submitMacbethAudition()" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-bold shadow-lg">Submit Audition</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION SYSTEM DIALOG (REPLACES SYSTEM ALERT - z-[10000] for supreme top priority) -->
+    <div id="toast-notif" class="fixed top-6 right-6 bg-zinc-900 border border-amber-500/30 px-5 py-4 rounded-xl shadow-2xl z-[10000] hidden max-w-sm transition-all duration-300">
+        <div class="flex gap-3">
+            <span class="text-amber-500 text-lg" id="toast-icon"><i class="fa-solid fa-circle-check"></i></span>
+            <div>
+                <h5 class="text-sm font-bold text-amber-100" id="toast-title">Aetheron Registrar</h5>
+                <p class="text-xs text-zinc-400 mt-1" id="toast-message">Your registration has been processed.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Immersive Footer footer -->
+    <footer class="border-t border-zinc-900 bg-slate-950 py-4 text-center text-xs text-zinc-500 px-4">
+        <p>© 2026 Aetheron Academy. All Student Communications are Subject to Honor Committee Monitoring.</p>
+    </footer>
+
+    <!-- BOARD SCRIPTS AND LOGIC WITH NO DRAGGING - MESSY CHAOTIC LAYOUT -->
+    <script>
+        // Global variables and models state
+        let selectedVibe = 'pink';
+        let selectedFilter = 'all';
+        let activeExpandedId = null;
+
+        // Custom simulated Database of Sticky Notes - Reduced lore focus, more general campus life
+        const initialNotesData = [
+            {
+                id: 1,
+                type: 'ripped',
+                likes: 314,
+                font: 'typewriter-font',
+                en: "Sia (the transfer in Apollyn's Honors Suite) literally drenched Brittany Essen with a water bottle at the football field! In front of everyone! Titus didn't even care—he literally told Brittany to back off. Who is she fr???",
+                zh: "住阿珀伦楼顶层荣誉套房的新转学生希娅（Sia），居然当众用整瓶矿泉水狂泼啦啦队长布列塔妮！泰特斯甚至当场维护希娅，让布列塔妮滚远点……这新来的中国人到底什么背景？？",
+                category: "gossip",
+                replies: [
+                    { author: "Anonymous", text: "I saw it! Laurent also stepped in and defended her in his typical 'saving the day' white knight manner. Tension was absolute peak cinema.(我亲眼看到了！会长洛朗也像个圣洁骑士一样当面维护她。当时的修罗场氛围直接拉满。)" }
+                ]
+            },
+            {
+                id: 2,
+                type: 'yellow',
+                likes: 95,
+                font: 'handwriting-casual',
+                en: "The French Escargot Specialty in the dining hall literally tastes like a rubber tire soaked in processed garlic butter. Trash. I'd rather starve to death.",
+                zh: "主食堂今天的“法式焗蜗牛配蒜香面包”吃起来简直像泡在蒜蓉黄油里的橡胶轮胎。简直是生化武器，我选择饿死。",
+                category: "complaint",
+                replies: [
+                    { author: "ScholarshipKid", text: "Agree. Why waste our financial aid resources on this garbage?" }
+                ]
+            },
+            {
+                id: 3,
+                type: 'blue',
+                likes: 184,
+                font: 'handwriting-casual',
+                en: "Lost: My limited edition Montblanc fountain pen near the Vastrand Library. Reward offered if found. No questions asked.",
+                zh: "寻物启事：在瓦斯特兰德藏书楼附近丢失了一支限量版万宝龙钢笔。拾金不昧者有重酬。绝不追问。",
+                category: "trade",
+                replies: [
+                    { author: "Freshman", text: "I saw something shiny near the north entrance yesterday. (昨天我在北门附近看到个亮晶晶的东西。)" }
+                ]
+            },
+            {
+                id: 4,
+                type: 'flyer',
+                likes: 210,
+                font: 'typewriter-font',
+                en: "[ MATH CLUB EMERGENCY ] We need a substitute for the regional Olympiad this Saturday. If you can solve differential equations without crying, DM immediately.",
+                zh: "【数学社紧急招募】本周六的地区奥数比赛急需替补。如果你解微分方程时不会急得掉眼泪，立刻私信我们。",
+                category: "activity",
+                replies: [
+                    { author: "NerdBoy", text: "DM sent. I live for calculus." }
+                ]
+            },
+            {
+                id: 5,
+                type: 'green',
+                likes: 88,
+                font: 'handwriting-architect',
+                en: "Why is the AC in the Montimacy Sports Center always freezing? Are they trying to preserve us like mummies?",
+                zh: "蒙蒂默西体育中心的空调为什么总是开得像冰窖？他们是想把我们当木乃伊保存起来吗？",
+                category: "complaint",
+                replies: []
+            },
+            {
+                id: 6,
+                type: 'pink',
+                likes: 42,
+                font: 'handwriting-clean',
+                en: "To the guy who always studies by the window in the library reading room around 8 PM: Your side profile is incredibly distracting. In a good way.",
+                zh: "致那个每天晚上8点左右在图书馆阅览室靠窗学习的男生：你的侧脸真的让人很难专心。当然是褒义的。",
+                category: "confession",
+                replies: [
+                    { author: "LibraryGhost", text: "Probably studying for AP Chem. Don't bother him. (估计在复习AP化学，别去打扰人家。)" }
+                ]
+            },
+            {
+                id: 7,
+                type: 'yellow',
+                likes: 15,
+                font: 'handwriting-casual',
+                en: "Is it just me, or does the history teacher Mr. Henderson look like he hasn't slept since 2015?",
+                zh: "只有我一个人觉得历史老师亨德森先生看起来像从2015年起就没睡过觉吗？",
+                category: "gossip",
+                replies: []
+            },
+            {
+                id: 8,
+                type: 'blue',
+                likes: 412,
+                font: 'handwriting-casual leading-relaxed mb-3',
+                en: " I would literally sell my soul to be treated like Laurent’s personal, obedient pet puppy. He adjusted my collar in the student council office last week and I literally forgot how to breathe. How can a boy be that angelic yet so intimidating?",
+                zh: "我真的心甘情愿出卖我的灵魂，只求能被洛朗像对待他的温驯小狗一样。上周他在学生会室帮我整理了一下衣领，我直接忘记怎么呼吸了。为什么有男生能像天使一样温柔却又那么可怕？",
+                category: "gossip",
+                replies: [
+                    { author: "NightOwl", text: "I think so toooooooo (我也这么觉得！！)" }
+                ]
+            },
+            {
+                id: 9,
+                type: 'ripped',
+                likes: 528,
+                font: 'typewriter-font',
+                en: "Titus parked his custom matte black Porsche literally ON the central fountain plaza today. Security just walked past it. The Montimacy privilege is actually insane.",
+                zh: "泰特斯今天直接把他那辆定制版哑光黑保时捷停在了中央喷泉广场正中央。校警竟然直接无视走过去了。蒙蒂默西家族的特权简直离谱到家了。",
+                category: "complaint",
+                replies: [
+                    { author: "Underdog", text: "He literally owns the fountain. His dad donated it. (他爹捐了那个喷泉，那喷泉基本算他家的。)" }
+                ]
+            },
+            {
+                id: 10,
+                type: 'flyer',
+                likes: 310,
+                font: 'handwriting-architect',
+                en: "Julian has been locked in the top floor art studio for three days. When I walked past, his hands were completely covered in red paint... at least I hope it was paint.",
+                zh: "朱利安已经在顶楼艺术工作室把自己关了三天了。我刚才路过，看到他双手沾满了红色的颜料……至少我心里祈祷那是颜料。",
+                category: "gossip",
+                replies: [
+                    { author: "ArtClubVP", text: "Don't look into his eyes if you see him in the hallway. (如果在走廊碰到他，千万别直视他的眼睛。)" }
+                ]
+            },
+            {
+                id: 11,
+                type: 'pink',
+                likes: 890,
+                font: 'handwriting-clean',
+                en: "Asher literally rented out the entire V.I.P. wing of the Velvet Club downtown for his 18th birthday. Half the junior class is hungover today. He paid everyone's tab.",
+                zh: "阿舍尔为了他的18岁生日，居然包下了市中心天鹅绒俱乐部整个VIP区。今天高二一半的人都在宿醉，他甚至替全场买了单！",
+                category: "confession",
+                replies: [
+                    { author: "PartyGirl", text: "Best night of my life. He poured champagne from the balcony. (我人生中最棒的一晚。他站在阳台上往下倒香槟。)" }
+                ]
+            },
+            {
+                id: 12,
+                type: 'green',
+                likes: 215,
+                font: 'handwriting-casual',
+                en: "I accidentally bumped into Kaelen in the library and dropped my AP Physics notes. He glanced at them, scoffed, and said 'I'd rewrite chapter 4 if I were you.' I am crying in the bathroom.",
+                zh: "我在图书馆不小心撞到了凯伦，掉了一地的AP物理笔记。他扫了一眼，嗤笑了一声说：‘如果我是你，我会重写第四章。’我现在正在洗手间崩溃大哭。",
+                category: "complaint",
+                replies: [
+                    { author: "NerdBoy", text: "He's not wrong though, your chapter 4 was probably flawed. (不过他没说错，你的第四章估计确实有漏洞。)" },
+                    { author: "Anon22", text: "He is so cold but so fine... (他好冷漠但是好帅啊...)" }
+                ]
+            },
+            {
+                id: 13,
+                type: 'pink',
+                likes: 842,
+                font: 'handwriting-casual',
+                en: "Last time I saw Titus at the changing room door, fresh out of the shower, he had such a great body—I’d love to have a go with him.",
+                zh: "上次在更衣室门口看见了刚洗完澡的泰特斯，身材也太好了吧，好想被他操一顿。",
+                category: "gossip",
+                replies: [
+                    { author: "NightOwl", text: "Hey, sis，good luck to you. There’s a queue round the block of girls who’d love to get laid by Titus, and he’s been taking an interest in Sia of late. If you reckon you’re prettier than Sia, you could give it a go.. (姐妹，祝你幸运，想被泰特斯操的人都可以绕学校一圈了，而且最近他对sia感兴趣，如果你觉得你比sia美的话可以去试试)" }
+                ]
+            },
+            {
+                id: 14,
+                type: 'blue',
+                likes: 673,
+                font: 'handwriting-clean',
+                en: "Wait. How does Casper (the broke modern dancer) have customized pure silk gray designer pajamas in Apollyn's Honors Suite? I thought he couldn't pay his dorm fee. Did the little swan find his wealthy patron?",
+                zh: "等一下。那个落魄的现代舞艺术生卡斯珀，怎么会在阿珀伦楼的荣誉套房里，穿着定制的灰色真丝高端睡衣？他不是连宿舍罚款都交不起吗？这只小天鹅是不是找到他的金主了？",
+                category: "gossip",
+                replies: []
+            },
+            {
+                id: 15,
+                type: 'ripped',
+                likes: 415,
+                font: 'typewriter-font',
+                en: "Kaelen just handed the AP Calc sub a corrected version of the test we were taking. He finished in 15 minutes, found three errors in the exam questions, and left to go sleep in the observatory.",
+                zh: "凯伦刚才直接把一份纠错过的AP微积分考卷拍在了代课老师桌上。他只写了15分钟，找出了考卷题目里的三个致命错误，然后就直接离开去天文台睡觉了。",
+                category: "gossip",
+                replies: [
+                    { author: "MathClub", text: "Classic Kaelen. The sub was literally shaking. (标准的凯伦作风。代课老师气得直发抖。)" }
+                ]
+            },
+            {
+                id: 16,
+                type: 'yellow',
+                likes: 289,
+                font: 'handwriting-casual leading-relaxed mb-3 font-bold',
+                en: " Willing to pay $500 cash for ANYTHING signed by Isaiah Ho. The silver Dupont lighter he casually tossed at me in photography club was stolen by some random freshman's golden retriever. Send DMs ASAP. No lowballers.",
+                zh: "本人愿意出资500美金求购何隐之签名或用过的任何东西。他上次在摄影社随手丢给我的那支都彭银质打火机被不知道哪个新生的金毛犬叼走了。急需私信联系，价格好说。",
+                category: "complaint",
+                replies: []
+            },
+            {
+                id: 17,
+                type: 'flyer',
+                likes: 512,
+                font: 'typewriter-font',
+                en: "Whoever found Asher's Platinum Amex card in the greenhouse: Keep it. He said he 'can't be bothered' to call the bank and is just using his Centurion Black Card now.",
+                zh: "不管是谁在温室花园捡到了阿舍尔的白金运通卡：你自己留着刷吧。他说他‘懒得给银行打电话挂失’，现在直接改刷他那张黑卡了。",
+                category: "gossip",
+                replies: [
+                    { author: "LuckyBastard", text: "I bought a Macbook with it. He literally texted me 'enjoy'. (我用它买了一台Macbook。他居然发短信跟我说‘随便花’。)" }
+                ]
+            },
+            {
+                id: 18,
+                type: 'green',
+                likes: 388,
+                font: 'typewriter-font text-xs leading-relaxed mb-3 text-center font-bold',
+                en: "TO ANY GIRL TRYING TO GET INTO TITUS MONTIMACY'S BED: HE WON'T REMEMBER YOUR NAME. HE WILL JUST BITE YOUR SHOULDER WHEN HE COMES AND KICK YOU OUT OF THE CAR. DON'T BE STUPID.",
+                zh: "【公开警告】所有妄想爬上泰特斯·蒙蒂默西床的蠢女孩听着：他根本不会记得你的名字！他只会在高潮的时候像野狗一样咬破你的肩膀，然后拔屌无情把你踹下车！别怪我没提醒过你们！",
+                category: "complaint",
+                replies: []
+            },
+            {
+                id: 19,
+                type: 'yellow',
+                likes: 920,
+                font: 'handwriting-clean',
+                en: "To the scholarship kids in Arthea Hall complaining about the washing machines: You're lucky you're even breathing the same air as us. Stop pretending you belong here. You're just diversity quotas. ",
+                zh: "致那些在阿缇娜楼抱怨洗衣机坏了的贫穷奖学金生：你们能和我们呼吸同一片空气就该感恩戴德了。别装作你们属于这里，你们不过是学校用来装点门面的“多样性指标”罢了。",
+                category: "gossip",
+                replies: []
+            }
+        ];
+
+        // Switch tabs
+        function switchBoard(type) {
+            const officialBtn = document.getElementById('btn-official');
+            const anonymousBtn = document.getElementById('btn-anonymous');
+            const officialBoard = document.getElementById('official-board');
+            const anonymousBoard = document.getElementById('anonymous-board');
+
+            if (type === 'official') {
+                officialBtn.className = "px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-300 bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-sm";
+                anonymousBtn.className = "px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-300 text-zinc-400 hover:text-white";
+                
+                officialBoard.classList.remove('hidden');
+                anonymousBoard.classList.add('hidden');
+            } else {
+                anonymousBtn.className = "px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-300 bg-rose-500/10 text-rose-400 border border-rose-500/20 shadow-sm";
+                officialBtn.className = "px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-300 text-zinc-400 hover:text-white";
+                
+                anonymousBoard.classList.remove('hidden');
+                officialBoard.classList.add('hidden');
+                renderNotes(); // Refresh note positions and filters
+            }
+        }
+
+        // Help select note filter UI highlights
+        function filterNotes(vibeClass) {
+            selectedFilter = vibeClass;
+            const filterButtons = document.querySelectorAll('[id^="filter-"]');
+            filterButtons.forEach(btn => {
+                btn.className = "px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full hover:border-zinc-600 text-zinc-400 transition-all";
+            });
+            
+            const activeBtn = document.getElementById(`filter-${vibeClass}`);
+            if (activeBtn) {
+                activeBtn.className = "px-3 py-1 bg-rose-500/20 border border-rose-500/50 rounded-full hover:border-rose-400 text-rose-400 font-bold transition-all";
+            }
+            renderNotes();
+        }
+
+        // Open/Close memo posting modal
+        function openNoteModal() {
+            document.getElementById('note-modal').classList.remove('hidden');
+        }
+        function closeNoteModal() {
+            document.getElementById('note-modal').classList.add('hidden');
+        }
+
+        // Highlight selected style in modal
+        function selectVibe(vibe) {
+            selectedVibe = vibe;
+            const buttons = document.querySelectorAll('#vibe-selectors button');
+            buttons.forEach(btn => {
+                btn.className = "p-2 text-xs rounded-lg text-zinc-400 bg-zinc-800 border border-zinc-700 font-semibold transition-all";
+            });
+            
+            const classConfigs = {
+                pink: "border-rose-500 bg-rose-200 text-rose-950",
+                yellow: "border-yellow-500 bg-yellow-200 text-yellow-950",
+                ripped: "border-dashed border-zinc-400 bg-slate-100 text-slate-950",
+                flyer: "border-double border-red-700 bg-red-300 text-red-950",
+                green: "border-emerald-500 bg-emerald-200 text-emerald-950",
+                blue: "border-sky-500 bg-sky-200 text-sky-950"
+            };
+
+            const targetBtn = document.getElementById(`selector-${vibe}`);
+            if (targetBtn) {
+                targetBtn.className = `p-2 text-xs rounded-lg border font-semibold ring-2 ring-amber-500 transition-all ${classConfigs[vibe]}`;
+            }
+        }
+
+        // Suggest automatic translations if Chinese is typed
+        function suggestTranslate() {
+            const zhText = document.getElementById('modal-text-zh').value.trim();
+            if (zhText && !document.getElementById('modal-text-en').value.trim()) {
+                document.getElementById('btn-translate').classList.add('animate-bounce');
+            }
+        }
+
+        // Mock translation function for local use (replaces the actual Gemini API call)
+        function triggerMockAutoTranslate() {
+            const zhText = document.getElementById('modal-text-zh').value.trim();
+            if (!zhText) {
+                showToast("Aetheron AI", "Please write a Chinese rumor first! (请先填写中文内容！)", "fa-circle-exclamation");
+                return;
+            }
+
+            // UI feedback loading state
+            document.getElementById('translate-spinner').classList.remove('hidden');
+            document.getElementById('translate-icon').classList.add('hidden');
+            document.getElementById('btn-translate').disabled = true;
+
+            // Simulate network delay
+            setTimeout(() => {
+                // Simple hardcoded responses for demonstration, or prompt user to fill manually if it's too complex
+                let translatedText = "[Auto-Translate is offline in Local Mode. Please type the English version manually. / 本地模式下自动翻译离线，请手动输入英文。]";
+                
+                // Add a few hardcoded examples just for fun if they match keywords
+                if (zhText.includes("食堂") || zhText.includes("难吃")) {
+                    translatedText = "The cafeteria food is literally inedible today fr.";
+                } else if (zhText.includes("喜欢") || zhText.includes("帅")) {
+                    translatedText = "Lowkey crushing on that guy, he is so fine.";
+                }
+
+                document.getElementById('modal-text-en').value = translatedText;
+                
+                if(translatedText.includes("offline")) {
+                    showToast("Translation Mode", "Offline mode detected. Please fill manually. (检测到离线环境，请手动填写)", "fa-triangle-exclamation");
+                } else {
+                    showToast("Mock Translation", "Simulated translation applied! (模拟翻译已生成)", "fa-circle-check");
+                }
+                
+                document.getElementById('btn-translate').classList.remove('animate-bounce');
+                
+                // Reset UI
+                document.getElementById('translate-spinner').classList.add('hidden');
+                document.getElementById('translate-icon').classList.remove('hidden');
+                document.getElementById('btn-translate').disabled = false;
+            }, 800);
+        }
+
+        // Post notes onto canvas
+        function submitNote() {
+            const textEn = document.getElementById('modal-text-en').value.trim();
+            const textZh = document.getElementById('modal-text-zh').value.trim();
+
+            if (!textEn || !textZh) {
+                showToast("Submission Denied", "Both languages are required for global Aetheron status! (请填写完整中英对照)", "fa-triangle-exclamation");
+                return;
+            }
+
+            const fontMap = {
+                pink: 'handwriting-clean',
+                yellow: 'handwriting-casual',
+                ripped: 'typewriter-font',
+                flyer: 'typewriter-font',
+                green: 'handwriting-architect',
+                blue: 'handwriting-casual'
+            };
+
+            const newId = initialNotesData.length + 1;
+            const newNote = {
+                id: newId,
+                type: selectedVibe,
+                likes: 1,
+                font: fontMap[selectedVibe],
+                en: textEn,
+                zh: textZh,
+                category: selectedVibe === 'pink' ? 'confession' : 'gossip',
+                replies: []
+            };
+
+            initialNotesData.push(newNote);
+            renderNotes();
+
+            // Clear inputs & notify
+            document.getElementById('modal-text-en').value = '';
+            document.getElementById('modal-text-zh').value = '';
+            closeNoteModal();
+            showToast("Aetheron Board", "Your anonymous whisper has been pinned. (匿名留言已挂载。)", "fa-map-pin");
+        }
+
+        // Render messy overlapping notes statically onto board corkboard
+        function renderNotes() {
+            const container = document.getElementById('notes-board');
+            
+            // Wipe existing cards but preserve the grid and glow layers
+            const existingCards = container.querySelectorAll('.note-card');
+            existingCards.forEach(card => card.remove());
+
+            // Pre-defined random seed patterns to make positions highly scattered, overlapping and persistent
+            // Highly optimized coordinates for 18+ notes scatter matrix on 950px tall corkboard
+            const positionalSeeds = [
+                { left: 3, top: 4, rotation: -3.5 },
+                { left: 26, top: 2, rotation: 2.1 },
+                { left: 51, top: 5, rotation: -1.8 },
+                { left: 74, top: 3, rotation: 4.2 },
+                { left: 14, top: 28, rotation: 3.5 },
+                { left: 38, top: 25, rotation: -2.1 },
+                { left: 62, top: 31, rotation: 1.5 },
+                { left: 1, top: 52, rotation: -4.0 },
+                { left: 24, top: 55, rotation: 3.8 },
+                { left: 48, top: 50, rotation: -2.5 },
+                { left: 71, top: 53, rotation: 2.9 },
+                { left: 8, top: 76, rotation: 1.8 },
+                { left: 33, top: 73, rotation: -3.1 },
+                { left: 56, top: 78, rotation: 2.5 },
+                { left: 78, top: 74, rotation: -4.2 },
+                { left: 12, top: 15, rotation: -1.5 },
+                { left: 42, top: 12, rotation: 3.0 },
+                { left: 68, top: 10, rotation: -2.0 },
+                { left: 29, top: 40, rotation: 4.5 },
+                { left: 55, top: 38, rotation: -3.5 },
+                { left: 18, top: 62, rotation: -2.8 },
+                { left: 60, top: 60, rotation: 1.9 },
+                { left: 75, top: 25, rotation: -3.9 },
+                { left: 5, top: 38, rotation: 2.2 },
+                { left: 82, top: 50, rotation: -1.5 },
+                { left: 40, top: 65, rotation: 3.1 }
+            ];
+
+            let index = 0;
+            initialNotesData.forEach(note => {
+                // Filter matching categories
+                if (selectedFilter !== 'all' && note.type !== selectedFilter) {
+                    return;
+                }
+
+                const seed = positionalSeeds[index % positionalSeeds.length];
+                index++;
+
+                const cardElement = document.createElement('div');
+                cardElement.id = `note-${note.id}`;
+                cardElement.className = `note-card messy-note-card ${note.type} bg-${note.type}-note absolute rounded-lg transition-all duration-300`;
+                
+                // Set sizes with secure padding
+                if (note.type === 'pink') {
+                    cardElement.classList.add('w-64', 'h-64');
+                } else {
+                    cardElement.classList.add('w-64', 'min-h-[16rem]', 'p-6');
+                }
+
+                // Scatter mathematically to create authentic overlapping chaos
+                cardElement.style.left = `${seed.left}%`;
+                cardElement.style.top = `${seed.top}%`;
+                cardElement.style.transform = `rotate(${seed.rotation}deg)`;
+                cardElement.style.zIndex = note.id + 10; // Tiered layers
+
+                // Bind click/touch handlers directly to expand focused view
+                cardElement.addEventListener('click', () => { expandNote(note.id); });
+
+                let contentHTML = '';
+                
+                // Standardized pin colors
+                let pinColors = {
+                    pink: '#ec4899',
+                    yellow: '#f59e0b',
+                    ripped: '#4b5563',
+                    green: '#10b981',
+                    blue: '#06b6d4',
+                    flyer: '#ef4444'
+                };
+
+                // Use a unified layout for all notes now that Pink doesn't have a clip-path
+                contentHTML = `
+                    ${note.type === 'flyer' ? '<div class="tape-effect"></div>' : `
+                    <div class="pushpin-container">
+                        <div class="pushpin-shadow"></div>
+                        <div class="pushpin" style="background-color: ${pinColors[note.type]};"></div>
+                    </div>`}
+                    <div class="flex flex-col h-full justify-between select-none">
+                        <div class="text-[9px] uppercase tracking-wider mb-2 border-b border-black/10 pb-1 flex justify-between font-mono font-bold ${note.type === 'pink' ? 'border-rose-300/40' : ''}">
+                            <span>${note.type === 'pink' ? '💖 CONFESSION' : `📝 ${note.type.toUpperCase()}`}</span>
+                            <button onclick="quickHeart(event, ${note.id})" class="${note.type === 'pink' ? 'text-rose-800' : 'text-rose-600'} hover:scale-125 transition-transform"><i class="fa-solid fa-heart"></i> <span class="likes">${note.likes}</span></button>
+                        </div>
+                        <div class="flex-grow overflow-hidden max-h-[160px] flex flex-col justify-center">
+                            <p class="${note.font} text-[11px] leading-relaxed mb-2 line-clamp-4 ${note.type === 'pink' ? 'text-rose-950 font-semibold' : ''}">${note.en}</p>
+                            <p class="${note.font} text-[10px] opacity-85 italic border-t ${note.type === 'pink' ? 'border-rose-300/40 text-rose-900' : 'border-black/10'} pt-1.5 line-clamp-3">${note.zh}</p>
+                        </div>
+                    </div>
+                `;
+
+                cardElement.innerHTML = contentHTML;
+                container.appendChild(cardElement);
+            });
+        }
+
+        // Quick heart trigger inside sticky note
+        function quickHeart(event, noteId) {
+            event.stopPropagation();
+            const note = initialNotesData.find(n => n.id === noteId);
+            if (note) {
+                note.likes++;
+                renderNotes();
+            }
+        }
+
+        // Focused zoom & expanded notes modal controller
+        function expandNote(noteId) {
+            const note = initialNotesData.find(n => n.id === noteId);
+            if (!note) return;
+
+            activeExpandedId = noteId;
+            const expandedModal = document.getElementById('expanded-modal');
+            const renderContainer = document.getElementById('expanded-card-render');
+            
+            // Re-render completely safe without harsh clipping on focused overlay
+            renderContainer.className = `p-8 w-full relative min-h-[300px] shadow-2xl rounded-lg bg-${note.type}-note text-zinc-900`;
+            
+            let pinHTML = '';
+            if (note.type !== 'flyer') {
+                let pinColor = '#ef4444';
+                if (note.type === 'yellow') pinColor = '#f59e0b';
+                if (note.type === 'green') pinColor = '#10b981';
+                if (note.type === 'blue') pinColor = '#06b6d4';
+                pinHTML = `<div class="pushpin-container"><div class="pushpin-shadow"></div><div class="pushpin" style="background-color: ${pinColor}"></div></div>`;
+            } else {
+                pinHTML = `<div class="tape-effect"></div>`;
+            }
+
+            renderContainer.innerHTML = `
+                ${pinHTML}
+                <div class="text-[10px] font-mono tracking-wider font-bold opacity-80 mb-3 border-b border-black/10 pb-1 flex justify-between">
+                    <span>${note.type.toUpperCase()} INSIGHT</span>
+                    <span>ID: #${note.id}</span>
+                </div>
+                <p class="${note.font} text-sm leading-relaxed mb-4 font-semibold">${note.en}</p>
+                <p class="${note.font} text-xs opacity-90 italic border-t border-black/10 pt-3">${note.zh}</p>
+            `;
+
+            // Populate discussion comments & likes
+            document.getElementById('expanded-likes-count').textContent = note.likes;
+            renderReplies(note);
+
+            expandedModal.classList.remove('hidden');
+        }
+
+        function renderReplies(note) {
+            const repliesContainer = document.getElementById('expanded-replies');
+            repliesContainer.innerHTML = '';
+
+            if (note.replies.length === 0) {
+                repliesContainer.innerHTML = `<div class="text-xs text-zinc-500 py-6 text-center italic">No whispers on this yet. Be the first to reply.</div>`;
+                return;
+            }
+
+            note.replies.forEach(reply => {
+                const repNode = document.createElement('div');
+                repNode.className = "bg-slate-950/60 p-3 rounded-xl border border-zinc-800/40 text-xs";
+                repNode.innerHTML = `
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-amber-500 font-semibold font-mono text-[10px]">${reply.author}</span>
+                        <span class="text-[9px] text-zinc-500">Just now</span>
+                    </div>
+                    <p class="text-zinc-300">${reply.text}</p>
+                `;
+                repliesContainer.appendChild(repNode);
+            });
+        }
+
+        // Expanded Like Actions
+        document.getElementById('expanded-like-btn').onclick = function() {
+            if (activeExpandedId) {
+                const note = initialNotesData.find(n => n.id === activeExpandedId);
+                if (note) {
+                    note.likes++;
+                    document.getElementById('expanded-likes-count').textContent = note.likes;
+                    renderNotes(); // Keep corkboard grid in sync
+                }
+            }
+        };
+
+        // Submit replies under expanded notes focus
+        document.getElementById('new-reply-submit').onclick = function() {
+            const input = document.getElementById('new-reply-text');
+            const replyText = input.value.trim();
+            if (!replyText) return;
+
+            if (activeExpandedId) {
+                const note = initialNotesData.find(n => n.id === activeExpandedId);
+                if (note) {
+                    note.replies.push({
+                        author: "Anonymous",
+                        text: replyText
+                    });
+                    input.value = '';
+                    renderReplies(note);
+                    showToast("Discussion Board", "Anonymous reply added. (匿名回复成功)", "fa-comment");
+                }
+            }
+        };
+
+        function closeExpandedModal() {
+            document.getElementById('expanded-modal').classList.add('hidden');
+            activeExpandedId = null;
+        }
+
+        // Macbeth registration modal control
+        function openMacbethModal() {
+            document.getElementById('macbeth-modal').classList.remove('hidden');
+        }
+        function closeMacbethModal() {
+            document.getElementById('macbeth-modal').classList.add('hidden');
+        }
+
+        function submitMacbethAudition() {
+            const role = document.getElementById('macbeth-role').value;
+            const student = document.getElementById('macbeth-student').value.trim();
+            const dorm = document.getElementById('macbeth-dorm').value.trim();
+            const slot = document.getElementById('macbeth-time').value;
+
+            if (!student || !dorm) {
+                showToast("Registrar Denied", "All application spaces must be completed! (试镜登记表不完整)", "fa-triangle-exclamation");
+                return;
+            }
+
+            closeMacbethModal();
+            showToast(
+                "Ochs Drama Board", 
+                `Audition booked for ${student} as ${role} on ${slot}. Bring your scripts! (登记成功：请于预约时间在奥赫斯剧场主舞台集合)`, 
+                "fa-masks-theater"
+            );
+        }
+
+        // Empty dummy function for Campus Jobs to keep interface modular
+        function openApplyJobModal() {
+            showToast("Aetheron Student Aid", "Stipend registration forms sent to your dormitory mailbox. (已派送至您的宿管邮箱。)", "fa-envelope-open-text");
+        }
+
+        // Toast controller
+        function showToast(title, message, iconClass = "fa-circle-check") {
+            const toast = document.getElementById('toast-notif');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            document.getElementById('toast-icon').innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
+
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5500);
+        }
+
+        // Initialize board
+        window.onload = function() {
+            renderNotes();
+        }
+    </script>
+</body>
+</html>
