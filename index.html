@@ -217,8 +217,13 @@
             border-radius: 16px;
             overflow: hidden;
             width: 100%;
-            height: 950px;
+            height: 600px;
         }
+       @media (min-width: 768px) {
+            #notes-board {
+            height: 950px;
+       }
+}
 
         /* Board felt dot texture underlay */
         .board-felt-grid {
@@ -241,32 +246,74 @@
             pointer-events: none;
             z-index: 0;
         }
+@media (max-width: 767px) {
+    .note-card.w-64 {
+        width: 8.5rem !important;
+        min-height: 9rem !important;
+        padding: 0.6rem !important;
+    }
+    .note-card.h-64 {
+        height: 8.5rem !important;
+    }
+    .note-card p:first-of-type {
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+    }
+    .note-card p:nth-of-type(2) {
+        font-size: 7px !important;
+        line-height: 1.2 !important;
+    }
+    .pushpin-container {
+        top: -6px !important;
+    }
+    .pushpin {
+        width: 8px !important;
+        height: 8px !important;
+    }
+    .pushpin::after {
+        width: 2px !important;
+        height: 2px !important;
+        top: 1px !important;
+        left: 2px !important;
+    }
+    .tape-effect {
+        width: 40px !important;
+        height: 12px !important;
+        top: -6px !important;
+    }
+    .note-card .text-\[9px\] {
+        font-size: 6px !important;
+    }
+    .note-card .fa-heart {
+        font-size: 10px !important;
+    }
+}
     </style>
 </head>
 <body class="overflow-x-hidden min-h-screen flex flex-col justify-between">
 
     <!-- Header banner mimicking high-society prep school portals -->
     <header class="border-b border-zinc-800 bg-slate-950/85 backdrop-blur-md sticky top-0 z-50 px-4 py-3">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3 md:gap-4 px-2">
             <div class="flex items-center gap-3">
                 <div class="h-10 w-10 rounded-full border border-amber-500 flex items-center justify-center bg-zinc-900 text-amber-500 font-bold font-serif shadow-lg">
                     Æ
                 </div>
                 <div>
-                    <h1 class="serif-title text-xl font-bold tracking-wider text-amber-100 flex items-center gap-2">
-                        AETHERON ACADEMY <span class="text-xs bg-amber-950/50 border border-amber-500/30 text-amber-500 px-2 py-0.5 rounded uppercase tracking-widest font-normal">Student Portal</span>
+                    <h1 class="serif-title text-base md:text-xl font-bold tracking-wider text-amber-100 flex items-center gap-2 flex-wrap">
+                        AETHERON ACADEMY <span class="text-[10px] md:text-xs bg-amber-950/50 border border-amber-500/30 text-amber-500 px-1.5 md:px-2 py-0.5 rounded uppercase tracking-widest font-normal">Student Portal</span>
                     </h1>
-                    <p class="text-[10px] md:text-xs text-zinc-400">Class, Wealth, Knowledge. Est. 1876 | Excellence, Honor, Integrity</p>
+                    <p class="text-[8px] md:text-xs text-zinc-400">Class, Wealth, Knowledge. Est. 1876 | Excellence, Honor, Integrity</p>
                 </div>
             </div>
             
             <!-- Dual-view toggles -->
             <div class="flex bg-zinc-900 p-1 rounded-xl border border-zinc-800 shadow-inner">
-                <button onclick="switchBoard('official')" id="btn-official" class="px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-300 bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-sm">
-                    🏛️ The Portal <span class="text-[10px] block font-normal text-zinc-400">(官方通告栏)</span>
+                <button onclick="switchBoard('official')" id="btn-official" class="px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all duration-300 bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-sm whitespace-nowrap">
+                    🏛️ The Portal <span class="text-[9px] md:text-[10px] block font-normal text-zinc-400">(官方通告栏)</span>
                 </button>
-                <button onclick="switchBoard('anonymous')" id="btn-anonymous" class="px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-300 text-zinc-400 hover:text-white">
-                    💀 The Underground <span class="text-[10px] block font-normal text-zinc-500">(匿名留言板)</span>
+                <button onclick="switchBoard('anonymous')" id="btn-anonymous" class="px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all duration-300 text-zinc-400 hover:text-white whitespace-nowrap">
+                    💀 The Underground <span class="text-[9px] md:text-[10px] block font-normal text-zinc-500">(匿名留言板)</span>
                 </button>
             </div>
         </div>
@@ -278,7 +325,7 @@
         <section id="official-board" class="transition-all duration-500 ease-in-out">
             <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-amber-500/20 pb-4">
                 <div>
-                    <h2 class="serif-title text-2xl font-semibold text-amber-200">Official Notices & Academic Administration</h2>
+                    <h2 class="serif-title text-lg md:text-xl font-semibold text-amber-200">Official Notices & Academic Administration</h2>
                     <p class="text-xs md:text-sm text-zinc-400">Maintained by the Student Council and Executive Offices. (由学生会与校务处维护。)</p>
                 </div>
                 <div class="text-xs text-right text-zinc-500">
@@ -286,41 +333,41 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6">
                 <!-- Left Column: Big Events and Official Warnings (8 cols) -->
                 <div class="lg:col-span-8 space-y-6">
                     
                     <!-- Notice 1: Macbeth Audition (Academics/Arts) -->
-                    <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-6 shadow-xl relative overflow-hidden group hover:border-purple-500/30 transition-all duration-300">
+                    <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-4 md:p-6 shadow-xl relative overflow-hidden group hover:border-purple-500/30 transition-all duration-300">
                         <div class="absolute right-0 top-0 h-24 w-24 bg-gradient-to-bl from-purple-500/10 to-transparent pointer-events-none"></div>
                         <div class="flex items-center gap-2 mb-3">
                             <span class="px-2 py-0.5 bg-purple-950/60 border border-purple-800/40 text-purple-400 text-[10px] rounded uppercase font-semibold tracking-wider">Arts & Drama (艺术戏剧类)</span>
                             <span class="text-[10px] text-zinc-500">Posted by: Celeste Dupont (新闻社社长：赛莉丝)</span>
                         </div>
-                        <h3 class="serif-title text-xl font-bold text-amber-100 group-hover:text-purple-400 transition-colors mb-2">
+                        <h3 class="serif-title text-lg md:text-xl font-bold text-amber-100 group-hover:text-purple-400 transition-colors mb-2">
                             Auditions for Fall Play: "MACBETH" <span class="text-sm font-normal block md:inline text-zinc-400">(秋季戏剧《麦克白》主演海选通知)</span>
                         </h3>
                         <p class="text-xs md:text-sm text-zinc-300 mb-4 leading-relaxed">
                             The Aetheron Dramatic Society announces auditions for our upcoming production of Shakespeare's <i>Macbeth</i>. While supporting roles have been selected, <b>the lead role of Macbeth and Lady Macbeth remain open</b> for casting. We are seeking actors capable of carrying immense psychological weight. Worksheets and sides are available in the Ochs Art Center office.
                             <span class="block text-xs text-zinc-500 mt-2 italic">(艾瑟隆戏剧社宣布即将上演的莎翁剧《麦克白》的主演海选计划。虽然配角和龙套名单已经敲定，但麦克白与麦克白夫人的主演一栏依然虚位以待，引发全校瞩目。试镜剧本可于奥赫斯艺术中心办公室领取。)</span>
                         </p>
-                        <div class="border-t border-zinc-800/60 pt-3 flex flex-wrap justify-between items-center gap-2">
+                        <div class="border-t border-zinc-800/60 pt-3 flex flex-col md:flex-row md:flex-wrap md:justify-between items-stretch md:items-center gap-2">
                             <div class="text-xs text-zinc-400">
                                 📅 <b>Date:</b> August 26 - August 31 | 📍 <b>Venue:</b> Ochs Theater Main Stage
                             </div>
-                            <button onclick="openMacbethModal()" class="px-3 py-1 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded transition-all duration-300 shadow-md">
+                            <button onclick="openMacbethModal()" class="px-3 py-2 md:py-1 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded transition-all duration-300 shadow-md w-full md:w-auto text-center">
                                 Register Slot (预约海选)
                             </button>
                         </div>
                     </div>
 
                     <!-- Notice 2: Disciplinary Action & Security Warning (Honor) -->
-                    <div class="bg-zinc-900/80 border border-red-900/20 rounded-xl p-6 shadow-xl relative overflow-hidden hover:border-red-500/30 transition-all duration-300">
+                    <div class="bg-zinc-900/80 border border-red-900/20 rounded-xl p-4 md:p-6shadow-xl relative overflow-hidden hover:border-red-500/30 transition-all duration-300">
                         <div class="flex items-center gap-2 mb-3">
                             <span class="px-2 py-0.5 bg-red-950/60 border border-red-800/40 text-red-400 text-[10px] rounded uppercase font-semibold tracking-wider">Honor Code & Discipline (荣誉与惩戒条例)</span>
                             <span class="text-[10px] text-zinc-500">Posted by: Dean's Office (教务处)</span>
                         </div>
-                        <h3 class="serif-title text-xl font-bold text-red-200 mb-2">
+                        <h3 class="serif-title text-lg md:text-xl font-bold text-red-200 mb-2">
                             Official Warning Regarding Non-Permitted Premises <span class="text-sm font-normal block md:inline text-zinc-400">(关于违规使用校园隐秘及废弃场所的严肃警告)</span>
                         </h3>
                         <p class="text-xs md:text-sm text-zinc-300 mb-4 leading-relaxed">
@@ -333,12 +380,12 @@
                     </div>
 
                     <!-- Notice 3: Student Council Homecoming Notice -->
-                    <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-6 shadow-xl relative hover:border-amber-500/20 transition-all duration-300">
+                    <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-4 md:p-6 shadow-xl relative hover:border-amber-500/20 transition-all duration-300">
                         <div class="flex items-center gap-2 mb-3">
                             <span class="px-2 py-0.5 bg-amber-950/50 border border-amber-800/40 text-amber-400 text-[10px] rounded uppercase font-semibold tracking-wider">Student Council Notice (学生会官方日程)</span>
                             <span class="text-[10px] text-zinc-500">Posted by: Laurent O. Wynthorpe (会长：洛朗)</span>
                         </div>
-                        <h3 class="serif-title text-xl font-bold text-amber-100 mb-2">
+                        <h3 class="serif-title text-lg md:text-xl font-bold text-amber-100 mb-2">
                             Homecoming Week Details & Pep Rally <span class="text-sm font-normal block md:inline text-zinc-400">(返校节周预热与灰熊队达阵集会)</span>
                         </h3>
                         <p class="text-xs md:text-sm text-zinc-300 mb-4 leading-relaxed">
@@ -412,7 +459,7 @@
         <section id="anonymous-board" class="hidden transition-all duration-500 ease-in-out">
             <div class="mb-4 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
                 <div>
-                    <h2 class="serif-title text-2xl font-semibold text-rose-400">The Underground Board (Aetheron Forum)</h2>
+                    <h2 class="serif-title text-xl md:text-2xl font-semibold text-rose-400">The Underground Board (Aetheron Forum)</h2>
                     <p class="text-xs md:text-sm text-zinc-400">Aetheron's rawest digital corkboard. Scattered dynamically and overlapping. Click any note to zoom in, read full text, and reply. (真实的地下留言板，层叠堆盖。点击任意便签放大查看中文翻译、细节并匿名回复。)</p>
                 </div>
                 <!-- Interactive Action button -->
@@ -422,15 +469,15 @@
             </div>
 
             <!-- Sticky Note Filter controls -->
-            <div class="flex flex-wrap gap-2 mb-4 text-xs text-zinc-400 items-center">
+            <div class="flex flex-wrap gap-1.5 md:gap-2 mb-4 text-[10px] md:text-xs text-zinc-400 items-center">
                 <span>Filter (筛选):</span>
-                <button onclick="filterNotes('all')" id="filter-all" class="px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full hover:border-zinc-600 font-semibold text-rose-400 transition-all">All</button>
-                <button onclick="filterNotes('pink')" id="filter-pink" class="px-3 py-1 bg-rose-950/40 border border-rose-800/30 rounded-full hover:border-rose-600 transition-all">💖 Confession</button>
-                <button onclick="filterNotes('yellow')" id="filter-yellow" class="px-3 py-1 bg-yellow-950/40 border border-yellow-800/30 rounded-full hover:border-yellow-600 transition-all">🥱 Curled Yellow</button>
-                <button onclick="filterNotes('ripped')" id="filter-ripped" class="px-3 py-1 bg-slate-800/40 border border-slate-700/30 rounded-full hover:border-slate-500 transition-all">🤫 Ripped</button>
-                <button onclick="filterNotes('flyer')" id="filter-flyer" class="px-3 py-1 bg-red-950/40 border border-red-800/30 rounded-full hover:border-red-600 transition-all">🔥 Flyers</button>
-                <button onclick="filterNotes('green')" id="filter-green" class="px-3 py-1 bg-emerald-950/40 border border-emerald-800/30 rounded-full hover:border-emerald-600 transition-all">📝 Ruled Green</button>
-                <button onclick="filterNotes('blue')" id="filter-blue" class="px-3 py-1 bg-sky-950/40 border border-sky-800/30 rounded-full hover:border-sky-600 transition-all">💬 Blue Marker</button>
+                <button onclick="filterNotes('all')" id="filter-all" class="px-2 md:px-2 md:px-3 py-1 md:py-1 bg-zinc-900 border border-zinc-800 rounded-full hover:border-zinc-600 font-semibold text-rose-400 transition-all text-[10px] md:text-xs"">All</button>
+                <button onclick="filterNotes('pink')" id="filter-pink" class="px-2 md:px-2 md:px-3 py-1 md:py-1 bg-rose-950/40 border border-rose-800/30 rounded-full hover:border-rose-600 transition-all text-[10px] md:text-xs"">💖 Confession</button>
+                <button onclick="filterNotes('yellow')" id="filter-yellow" class="px-2 md:px-3 py-1 md:py-1 bg-yellow-950/40 border border-yellow-800/30 rounded-full hover:border-yellow-600 transition-all text-[10px] md:text-xs"">🥱 Curled Yellow</button>
+                <button onclick="filterNotes('ripped')" id="filter-ripped" class="px-2 md:px-3 py-1 md:py-1 bg-slate-800/40 border border-slate-700/30 rounded-full hover:border-slate-500 transition-all text-[10px] md:text-xs"">🤫 Ripped</button>
+                <button onclick="filterNotes('flyer')" id="filter-flyer" class="px-2 md:px-3 py-1 md:py-1 bg-red-950/40 border border-red-800/30 rounded-full hover:border-red-600 transition-all text-[10px] md:text-xs"">🔥 Flyers</button>
+                <button onclick="filterNotes('green')" id="filter-green" class="px-2 md:px-3 py-1 md:py-1 bg-emerald-950/40 border border-emerald-800/30 rounded-full hover:border-emerald-600 transition-all text-[10px] md:text-xs"">📝 Ruled Green</button>
+                <button onclick="filterNotes('blue')" id="filter-blue" class="px-2 md:px-3 py-1 md:py-1 bg-sky-950/40 border border-sky-800/30 rounded-full hover:border-sky-600 transition-all text-[10px] md:text-xs"">💬 Blue Marker</button>
             </div>
 
             <!-- Board canvas with overlapping static notes -->
@@ -445,10 +492,10 @@
     </main>
 
     <!-- ANONYMOUS MEMO CREATION MODAL WITH GEMINI AUTO-TRANSLATION (z-[9999] for perfect overlay) -->
-    <div id="note-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center hidden z-[9999] p-4">
-        <div class="bg-zinc-900 border border-amber-500/20 rounded-2xl p-6 max-w-lg w-full shadow-2xl relative">
+    <div id="note-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center hidden z-[9999] p-2 md:p-4">
+        <div class="bg-zinc-900 border border-amber-500/20 rounded-2xl p-4 md:p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
             <button onclick="closeNoteModal()" class="absolute right-4 top-4 text-zinc-500 hover:text-white transition-colors text-lg">✕</button>
-            <h3 class="serif-title text-xl font-bold text-amber-100 mb-1">Write an Anonymous Whisper (撰写地下匿名便签)</h3>
+            <h3 class="serif-title text-lg md:text-xl font-bold text-amber-100 mb-1">Write an Anonymous Whisper (撰写地下匿名便签)</h3>
             <p class="text-xs text-zinc-400 mb-4">Post onto the board anonymously. It will vanish into thin air by 10 PM. (在地下留言板匿名吐露心声。)</p>
             
             <div class="space-y-4">
@@ -500,8 +547,8 @@
     </div>
 
     <!-- STICKY NOTE EXPANDED DETAIL MODAL (z-[9999] for perfect overlay) -->
-    <div id="expanded-modal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md flex items-center justify-center hidden z-[9999] p-4">
-        <div class="max-w-2xl w-full shadow-2xl relative flex flex-col md:flex-row gap-6 bg-zinc-900 border border-zinc-800 p-6 rounded-2xl">
+    <div id="expanded-modal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md flex items-center justify-center hidden z-[9999] p-2 md:p-4">
+        <div class="max-w-2xl w-full shadow-2xl relative flex flex-col md:flex-row gap-4 md:gap-6 bg-zinc-900 border border-zinc-800 p-4 md:p-6 rounded-2xl max-h-[90vh] overflow-y-auto">
             <button onclick="closeExpandedModal()" class="absolute right-4 top-4 text-zinc-400 hover:text-white transition-colors text-xl z-10">✕</button>
             
             <!-- Left Side: Rendered Note Representation -->
@@ -541,10 +588,10 @@
     </div>
 
     <!-- MACBETH AUDITION REGISTRATION MODAL (z-[9999] for perfect overlay) -->
-    <div id="macbeth-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center hidden z-[9999] p-4">
-        <div class="bg-zinc-900 border border-purple-500/30 rounded-2xl p-6 max-w-md w-full shadow-2xl relative">
+    <div id="macbeth-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center hidden z-[9999] p-2 md:p-4">
+        <div class="bg-zinc-900 border border-purple-500/30 rounded-2xl p-4 md:p-6 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
             <button onclick="closeMacbethModal()" class="absolute right-4 top-4 text-zinc-500 hover:text-white transition-colors text-lg">✕</button>
-            <h3 class="serif-title text-xl font-bold text-purple-300 mb-2">Audition Registration: Macbeth (《麦克白》试镜登记)</h3>
+            <h3 class="serif-title text-lg md:text-xl font-bold text-purple-300 mb-2">Audition Registration: Macbeth (《麦克白》试镜登记)</h3>
             <p class="text-xs text-zinc-400 mb-4">Complete the fields below to schedule your private script reading slot in front of the Drama Board.</p>
             
             <div class="space-y-4">
@@ -595,7 +642,7 @@
     </div>
 
     <!-- Immersive Footer footer -->
-    <footer class="border-t border-zinc-900 bg-slate-950 py-4 text-center text-xs text-zinc-500 px-4">
+    <footer class="border-t border-zinc-900 bg-slate-950 py-3 md:py-4 text-center text-[10px] md:text-xs text-zinc-500 px-2 md:px-4">
         <p>© 2026 Aetheron Academy. All Student Communications are Subject to Honor Committee Monitoring.</p>
     </footer>
 
@@ -855,12 +902,12 @@
             selectedFilter = vibeClass;
             const filterButtons = document.querySelectorAll('[id^="filter-"]');
             filterButtons.forEach(btn => {
-                btn.className = "px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full hover:border-zinc-600 text-zinc-400 transition-all";
+                btn.className = "px-2 md:px-3 py-1 md:py-1 bg-zinc-900 border border-zinc-800 rounded-full hover:border-zinc-600 text-zinc-400 transition-all";
             });
             
             const activeBtn = document.getElementById(`filter-${vibeClass}`);
             if (activeBtn) {
-                activeBtn.className = "px-3 py-1 bg-rose-500/20 border border-rose-500/50 rounded-full hover:border-rose-400 text-rose-400 font-bold transition-all";
+                activeBtn.className = "px-2 md:px-3 py-1 md:py-1 bg-rose-500/20 border border-rose-500/50 rounded-full hover:border-rose-400 text-rose-400 font-bold transition-all";
             }
             renderNotes();
         }
@@ -1042,9 +1089,9 @@
                 
                 // Set sizes with secure padding
                 if (note.type === 'pink') {
-                    cardElement.classList.add('w-64', 'h-64');
+                    cardElement.classList.add('w-44', 'h-44', 'md:w-64', 'md:h-64');
                 } else {
-                    cardElement.classList.add('w-64', 'min-h-[16rem]', 'p-6');
+                    cardElement.classList.add('w-44', 'min-h-[10rem]', 'p-3', 'md:w-64', 'md:min-h-[16rem]', 'md:p-6');
                 }
 
                 // Scatter mathematically to create authentic overlapping chaos
@@ -1052,6 +1099,11 @@
                 cardElement.style.top = `${seed.top}%`;
                 cardElement.style.transform = `rotate(${seed.rotation}deg)`;
                 cardElement.style.zIndex = note.id + 10; // Tiered layers
+// 手机端缩小旋转角度，避免便签完全翻过去
+if (window.innerWidth < 768) {
+    const smallRotation = seed.rotation * 0.5;  // 旋转角度减半
+    cardElement.style.transform = `rotate(${smallRotation}deg)`;
+}
 
                 // Bind click/touch handlers directly to expand focused view
                 cardElement.addEventListener('click', () => { expandNote(note.id); });
